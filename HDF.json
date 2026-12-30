@@ -79,6 +79,7 @@
       "denotation": "{x} is an archive",
       "generator": [
         "Manual",
+        "Plugin:ARCHIVE",
         "Plugin:ZIP"
       ]
     },

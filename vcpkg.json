@@ -48,6 +48,10 @@
       "platform": "windows | linux | osx | emscripten"
     },
     {
+      "name": "bit7z",
+      "platform": "windows | linux | osx"
+    },
+    {
       "name": "minizip-ng",
       "platform": "windows | linux | osx"
     },

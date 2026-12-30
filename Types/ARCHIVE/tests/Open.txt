@@ -1,0 +1,5 @@
+Terminal.Resize(130,38)
+Print()
+Key.Press(Down)
+Key.Press(Enter)
+Print()

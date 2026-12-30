@@ -1,0 +1,35 @@
+include(type)
+find_package(bit7z CONFIG REQUIRED)
+find_package(7zip CONFIG REQUIRED)
+
+create_type(ARCHIVE)
+if(WIN32)
+    target_compile_definitions(ARCHIVE PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+endif()
+target_link_libraries(ARCHIVE PRIVATE bit7z::bit7z ${CMAKE_DL_LIBS})
+
+get_target_property(sevenzip_type 7zip::7zip TYPE)
+if(GVIEW_7Z_LIBRARY)
+    set(sevenzip_runtime "${GVIEW_7Z_LIBRARY}")
+elseif(sevenzip_type STREQUAL "SHARED_LIBRARY")
+    set(sevenzip_runtime "$<TARGET_FILE:7zip::7zip>")
+else()
+    find_file(system_sevenzip NAMES 7z.dll 7z.so 7z.dylib lib7zip.so lib7zip.dylib
+        PATHS "$ENV{ProgramFiles}/7-Zip" /usr/lib/7zip /usr/lib/p7zip /usr/local/lib/7zip /opt/homebrew/lib/7zip)
+    if(system_sevenzip)
+        set(sevenzip_runtime "${system_sevenzip}")
+    else()
+        message(WARNING "ARCHIVE requires the full 7-Zip shared library. Set GVIEW_7Z_LIBRARY to its absolute path.")
+    endif()
+endif()
+
+if(sevenzip_runtime)
+    if(WIN32)
+        set(sevenzip_name "7z.dll")
+    else()
+        set(sevenzip_name "7z.so")
+    endif()
+    add_custom_command(TARGET ARCHIVE POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${sevenzip_runtime}" "${GVIEW_BINARIES_OUT_DIR}/${sevenzip_name}"
+        VERBATIM)
+endif()

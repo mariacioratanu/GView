@@ -1,0 +1,2 @@
+Terminal.Resize(130,38)
+Print()
